@@ -34,10 +34,10 @@ jobs:
 
       - name: Set Landscape Orientation
         run: sed -i 's/android:name=".MainActivity"/& android:screenOrientation="landscape"/' android/app/src/main/AndroidManifest.xml
-
+        
       - name: Generate App Icons
-        run: npx @capacitor/assets generate --iconBackgroundColor '#1d2b2a' --iconBackgroundColorDark '#1d2b2a' --splashBackgroundColor '#1d2b2a' --splashBackgroundColorDark '#1d2b2a' --android
-
+        run: npx @capacitor/assets generate --iconBackgroundColor '#000000' --iconBackgroundColorDark '#000000' --splashBackgroundColor '#000000' --splashBackgroundColorDark '#000000' --android --assetsPath ./www
+        
       - name: Sync Capacitor
         run: npx cap sync android
 
