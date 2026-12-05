@@ -1,0 +1,54 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Prepare Web Files
+        run: npm run prep
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Add Android Platform
+        run: npx cap add android
+
+      - name: Set Landscape Orientation
+        run: sed -i 's/android:name=".MainActivity"/& android:screenOrientation="landscape"/' android/app/src/main/AndroidManifest.xml
+
+      - name: Generate App Icons
+        run: npx @capacitor/assets generate --iconBackgroundColor '#1d2b2a' --iconBackgroundColorDark '#1d2b2a' --splashBackgroundColor '#1d2b2a' --splashBackgroundColorDark '#1d2b2a' --android
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Build Android APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: bonk-coop-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
