@@ -1,6 +1,6 @@
 {
   "name": "bonk-coop",
-  "version": "1.0.2",
+  "version": "1.0.0",
   "private": true,
   "scripts": { "prep": "mkdir -p www && cp node_modules/three/build/three.min.js www/three.min.js" },
   "dependencies": { "three": "0.149.0", "@capacitor/core": "^6.1.2", "@capacitor/android": "^6.1.2" },
