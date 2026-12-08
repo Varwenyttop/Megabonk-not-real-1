@@ -17,27 +17,27 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install dependencies
-        run: npm install
-
-      - name: Prepare Web Files
-        run: npm run prep
-
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
           java-version: '17'
 
+      - name: Install dependencies
+        run: npm install
+
+      - name: Prepare Web Files (Copy three.js)
+        run: npm run prep
+
       - name: Add Android Platform
         run: npx cap add android
 
+      - name: Generate App Icons and Splash
+        run: npx @capacitor/assets generate --android
+
       - name: Set Landscape Orientation
         run: sed -i 's/android:name=".MainActivity"/& android:screenOrientation="landscape"/' android/app/src/main/AndroidManifest.xml
-        
-      - name: Generate App Icons
-        run: npx @capacitor/assets generate --iconBackgroundColor '#000000' --iconBackgroundColorDark '#000000' --splashBackgroundColor '#000000' --splashBackgroundColorDark '#000000' --android
-        
+
       - name: Sync Capacitor
         run: npx cap sync android
 
